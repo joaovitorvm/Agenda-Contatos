@@ -55,11 +55,9 @@ while resp1 != '0':
                 else:
                     print("Erro: Digite apenas números para dia, mês e ano!")
 
-        contato = [telefone,nome, email, aniversario]
+        contato = [numero, nome, email, aniversario]
         agenda.append(contato)
         print("Contato cadastrado com sucesso!")
-
-        agenda.append([numero, nome, email, aniversario])
 
     elif resp1 == '2':
         #validacao.limpar()   
@@ -68,9 +66,9 @@ while resp1 != '0':
         print()
         if opcao_busca == '1':
             # PERCURSO COM LAÇO DUPLO NA MATRIZ 
-            for i in range(len(agenda)):
+            for i in range(len(agenda)): # Percorre as linhas, ou seja, os contatos.
                 print(f" \033[1;35m Contato {i + 1}: \033[m ")
-                for j in range(len(agenda[i])): #AQUI ACONTECE A FAMOSA  MATRIZ, PORQUE FAZ COM QUE LINHA E COLUNA, SEJAM MOSTRADAS
+                for j in range(len(agenda[i])): #AQUI ACONTECE A FAMOSA  MATRIZ, PORQUE FAZ COM QUE LINHA E COLUNA, SEJAM MOSTRADAS / Percorre as colunas de cada contato.
                     if j == 0:
                         print("|-- Numero: ", agenda[i][j], "--|") #indices
                     elif j == 1:
@@ -80,18 +78,126 @@ while resp1 != '0':
                     elif j == 3:
                         print("|-- Data de Nasc.: ", agenda[i][j], "--|")
                 print("-" * 30)
+
         elif opcao_busca == '2':
-            nome_busca = input("Insira o nome do cliente para pesquisar: ")
-            print()
-            if nome_busca in nome:
-                pos = nome.index(nome_busca)  # Pega a posição exata do nome
-                print(" \033[1;35m Dados cadastrados: \033[m ")
-                print("|-- Numero: ", agenda[pos][0], "--|")
-                print("|-- Nome: ", agenda[pos][1], "--|")
-                print("|-- E-mail: ", agenda[pos][2], "--|")
-                print("|-- Data de Nasc.: ", agenda[pos][3], "--|")
-                print()
-            else:
-                print(f" \033[1;31m {'Contato não encontrado!'} \033[m ")
+
+            busca = input("Insira o nome ou telefone: ").strip()
+            encontrado = False # Nenhum contato foi localizado.
+
+            for i in range(len(agenda)):
+                if busca.lower() in agenda[i][1].lower() or busca in agenda[i][0]:
+                    print("=== DADOS CADASTRADOS ===")
+                    print("|-- Número:", agenda[i][0])
+                    print("|-- Nome:", agenda[i][1])
+                    print("|-- E-mail:", agenda[i][2])
+                    print("|-- Data de Nasc.:", agenda[i][3])
+
+                    encontrado = True
+
+            if not encontrado: #Nenhum contato tiver sido localizado
+                print("Contato não encontrado!")
+
+
+    elif resp1 == '3':
+
+        busca1 = input("Insira o nome ou telefone: ").strip()
+        encontrado = False
+
+        for i in range(len(agenda)):
+
+            if busca1.lower() == agenda[i][1].lower() or busca1 == agenda[i][0]:
+
+                print("=== DADOS CADASTRADOS ===")
+                print("|-- Número:", agenda[i][0])
+                print("|-- Nome:", agenda[i][1])
+                print("|-- E-mail:", agenda[i][2])
+                print("|-- Data de Nasc.:", agenda[i][3])
+
+                print("=== INFORME OS NOVOS DADOS ===")
+
+                nome = input("|-- Nome: ")
+
+                numero_valido = False
+
+                while not numero_valido:
+
+                    numero = input("|-- Número: ")
+
+                    if validacao.valida_telefone(numero):
+                        numero_valido = True
+                    else:
+                        print("Telefone inválido! Tente novamente.")
+
+                valida_email = True
+
+                while valida_email:
+
+                    email = input("|-- E-mail: ")
+
+                    if validacao.validar_email(email):
+                        print("E-mail válido!")
+                        valida_email = False
+                    else:
+                        print("E-mail inválido! Tente novamente.")
+
+                valida_aniversario = True
+
+                while valida_aniversario:
+
+                    aniversario = input("|-- Data de Nasc. (DD/MM/AAAA): ")
+
+                    if validacao.valida_aniversario(aniversario):
+                        print("Data de aniversário armazenada!")
+                        valida_aniversario = False
+                    else:
+                        print("Data inválida! Tente novamente.")
+
+                contato = [numero, nome, email, aniversario]
+
+                agenda[i] = contato
+
+                encontrado = True
+
+                print("Contato editado com sucesso!")
+
+                break
+
+        if not encontrado:
+            print("Contato não encontrado!")
+
+
+    elif resp1 == '4':
+
+        busca2 = input("Insira o nome ou telefone: ").strip()
+        encontrado = False
+        for i in range(len(agenda)):
+            if busca2.lower() == agenda[i][1].lower() or busca2 == agenda[i][0]:
+
+                print("=== DADOS CADASTRADOS ===")
+                print("|-- Número:", agenda[i][0])
+                print("|-- Nome:", agenda[i][1])
+                print("|-- E-mail:", agenda[i][2])
+                print("|-- Data de Nasc.:", agenda[i][3])
+
+                encontrado = True
+                confirma = input("Tecle 's' para confirmar exclusão: ")
+
+                if confirma.lower() == 's':
+                    del agenda[i]
+                    print("Contato excluído com sucesso!")
+                else:
+                    print("Exclusão cancelada!")
+                break
+        if not encontrado:
+            print("Contato não encontrado!")
+
+
+    elif resp1 == '0':
+        print("Voltando ao menu anterior...")
+        input("Tecle <ENTER> para continuar...")
+
+
+
+
 
             
